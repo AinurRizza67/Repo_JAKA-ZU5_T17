@@ -1,0 +1,5 @@
+# Pasang: py -3.12 -m pip install -r requirements.txt
+# Diuji dengan Python 3.12 (tkinter sudah ikut installer python.org, tidak lewat pip)
+numpy>=2.0,<3          # matriks FK, Jacobian, CGA (diuji 2.4.2)
+matplotlib>=3.8,<4     # grafik sendi dan TCP di UI (diuji 3.10.8)
+pymodbus>=3.6,<4       # Modbus TCP port 502 untuk data sendi (diuji 3.16.2)

@@ -1,0 +1,279 @@
+TUTORIAL PROGRAM KENDALI JAKA ZU5
+=================================
+Untuk Windows 10 / 11.
+
+Urutan: A. Siapkan file  B. Pasang Python dan library  C. Latihan tanpa robot
+        D. Sambung ke robot asli  E. Menjalankan gerak  F. Masalah umum
+
+
+ISI PAKET
+---------
+skenario_kontrol.py              perhitungan (FK, IK, energi) dan komunikasi robot
+ui_kontrol.py                    jendela kendali, INI yang dijalankan
+requirements.txt                 daftar library Python
+Read tutorial.txt                panduan ini
+Program Kendali JAKA ZU5.pdf     penjelasan program, penurunan rumus, cara pakai bergambar
+arsip\robot_tiruan.py            robot palsu untuk latihan (opsional)
+
+
+A. SIAPKAN FILE
+---------------
+1. Klik kanan file zip, pilih "Extract All" (Ekstrak Semua).
+   Jangan menjalankan program dari dalam zip.
+2. Biarkan susunan foldernya. skenario_kontrol.py dan ui_kontrol.py harus
+   satu folder, robot_tiruan.py harus tetap di dalam folder arsip.
+3. Cara membuka terminal di folder program (dipakai di langkah berikutnya):
+   buka folder yang berisi ui_kontrol.py di File Explorer, klik kolom alamat
+   di bagian atas, ketik  powershell  lalu tekan Enter.
+
+
+B. PASANG PYTHON DAN LIBRARY (cukup sekali, butuh internet)
+-----------------------------------------------------------
+Lakukan SEBELUM menyambung ke Wi-Fi robot, karena jaringan robot biasanya
+tidak punya internet.
+
+1. Cek apakah Python 3.12 sudah ada. Di terminal ketik:
+
+       py -3.12 --version
+
+   Kalau muncul "Python 3.12.x", lanjut ke nomor 3.
+
+2. Kalau belum ada, unduh "Windows installer (64-bit)" Python 3.12.10 dari
+       https://www.python.org/downloads/release/python-31210/
+   Saat memasang:
+     - centang "Add python.exe to PATH"
+     - pilih "Install Now" (tkinter dan perintah py ikut terpasang)
+   Setelah selesai, TUTUP terminal, buka lagi, ulangi nomor 1.
+
+3. Pasang library (terminal harus di folder program):
+
+       py -3.12 -m pip install -r requirements.txt
+
+   Tunggu sampai selesai tanpa tulisan ERROR. Tulisan "[notice] A new release
+   of pip" boleh diabaikan.
+
+4. Periksa hasilnya:
+
+       py -3.12 -c "import tkinter, numpy, matplotlib, pymodbus; print('SIAP')"
+
+   Kalau muncul SIAP, instalasi selesai.
+
+PENTING: selalu pakai "py -3.12", baik untuk memasang maupun menjalankan.
+Perintah "python" saja bisa membuka versi Python lain yang tidak punya
+library-nya.
+
+
+C. LATIHAN TANPA ROBOT (sangat disarankan dulu)
+-----------------------------------------------
+Perlu DUA terminal, keduanya di folder program.
+
+Terminal 1 (robot palsu):
+
+       py -3.12 arsip\robot_tiruan.py
+
+   Tunggu muncul "mock siap". Biarkan terbuka.
+
+Terminal 2 (program):
+
+       py -3.12 ui_kontrol.py
+
+Di jendela program:
+   1. Ganti isian IP menjadi  127.0.0.1
+   2. Klik Hubungkan (cukup sekali). Tabel di kanan mulai terisi.
+   3. Lanjut ke bagian E untuk mencoba gerak.
+
+Selesai latihan: tutup jendela program, lalu di terminal 1 tekan Ctrl+C
+atau tutup terminalnya.
+Angka suhu, arus, dan torsi dari robot palsu hanya angka buatan.
+
+
+D. SAMBUNG KE ROBOT ASLI
+------------------------
+Matikan dulu robot palsu kalau masih jalan.
+
+1. Nyalakan controller robot. Pastikan tombol e-stop dalam jangkauan.
+
+2. Sambungkan laptop ke jaringan robot, pilih salah satu:
+     - Wi-Fi milik cabinet robot, atau
+     - kabel LAN dari laptop ke cabinet.
+
+3. Cek alamat laptop:
+
+       ipconfig
+
+   Adapter yang dipakai harus beralamat 10.5.5.xxx (bukan 10.5.5.100, itu
+   alamat robot). Kalau tidak, atur manual:
+     Windows 11 : Settings > Network & internet > Ethernet (atau Wi-Fi) >
+                  IP assignment > Edit > Manual > IPv4 On
+     Windows 10 : Control Panel > Network and Sharing Center >
+                  Change adapter settings > klik kanan adapter > Properties >
+                  Internet Protocol Version 4 > Properties
+   Isi:
+       IP address  : 10.5.5.50
+       Subnet mask : 255.255.255.0   (di Windows 11 bisa ditulis prefix 24)
+       Gateway     : kosongkan (kalau wajib diisi: 10.5.5.1)
+   Setelah selesai memakai robot, kembalikan ke Automatic (DHCP), supaya
+   internet laptop normal lagi.
+
+4. Tes koneksi:
+
+       ping 10.5.5.100
+
+   Harus ada balasan (Reply from 10.5.5.100).
+
+5. Tes tiga port yang dipakai program (jalankan di PowerShell, satu per satu):
+
+       Test-NetConnection 10.5.5.100 -Port 10001
+       Test-NetConnection 10.5.5.100 -Port 10000
+       Test-NetConnection 10.5.5.100 -Port 6502
+
+   Masing-masing harus "TcpTestSucceeded : True".
+       10001 = perintah gerak
+       10000 = data torsi
+       6502  = data sendi (Modbus TCP)
+   Kalau hanya 6502 yang False: aktifkan Modbus TCP di JAKA App
+   (APP Settings > Hardware & Communication > Modbus Setup), lalu restart
+   cabinet. Kalau Port Number di sana bukan 6502, ubah PORT_MODBUS di
+   bagian "# Configuration" skenario_kontrol.py.
+
+6. Di JAKA App: Power On, lalu Enable.
+   Program ini sengaja TIDAK menyalakan atau meng-enable robot.
+
+7. Jalankan program:
+
+       py -3.12 ui_kontrol.py
+
+   Biarkan IP 10.5.5.100 (atau isi IP robot kalau berbeda), klik Hubungkan
+   cukup sekali. Kalau gagal, tutup program dan jalankan lagi.
+
+8. SEBELUM MENGGERAKKAN, periksa:
+     - baris atas menunjukkan Power 1, Enable 1, E-stop sesuai kondisi
+     - kolom Sudut sama dengan sudut di JAKA App
+     - Galat FK di bawah 1 mm
+     - Tegangan sekitar 48 V dan suhu wajar
+   Kalau ada yang tidak cocok, JANGAN jalankan gerak. Catat angkanya dan
+   tanyakan dulu.
+
+Catatan jujur: program sudah diuji dengan robot palsu. Pembacaan data Modbus
+(urutan angka dan skala) dan nilai Galat FK belum diuji di robot asli, jadi
+pemeriksaan nomor 8 wajib dilakukan.
+
+
+E. MENJALANKAN GERAK
+--------------------
+PERINGATAN
+  - Tombol  +  /  -  dan panah kiri / kanan LANGSUNG menggerakkan robot,
+    tanpa konfirmasi.
+  - Pastikan area kerja kosong dan satu tangan siap di tombol e-stop.
+  - Tombol STOP (atau tombol Esc) di program BUKAN pengganti e-stop.
+
+Gerak per sendi (kotak "Gerak sendi")
+  1. Pilih sendi J1 sampai J6.
+  2. Isi Langkah (derajat) dan Kecepatan (derajat per detik).
+     Untuk awal: langkah 5, kecepatan 10.
+  3. Klik + atau - (atau tombol panah kanan / kiri).
+
+Gerak ke titik (kotak "Gerak titik")
+  1. Isi X, Y, Z dalam mm, lalu klik Tambah. Ulangi untuk tiap titik.
+     Tombol "Ambil TCP" mengisi posisi ujung robot saat ini.
+  2. Contoh untuk latihan:
+         400, -150, 400
+         450,    0, 350
+         350,  150, 450
+     Di robot asli, pastikan dulu titik-titik itu aman di ruanganmu.
+  3. Klik Cek. Program hanya menghitung, robot tidak bergerak.
+     Lanjut hanya kalau muncul "semua titik terjangkau".
+  4. Isi Kecepatan (awal 10 sampai 15), klik Jalankan, jawab Yes pada
+     pertanyaan e-stop.
+  5. Setelah selesai, jendela grafik muncul otomatis. Grafik bisa disimpan
+     lewat ikon disket di bagian bawah jendela grafik.
+
+Data log gerak (kotak "Data log gerak" di kanan)
+  - Setiap kali robot bergerak (gerak sendi maupun gerak titik), data
+    dicatat otomatis sampai robot diam 1 detik.
+  - Selang (s): jarak waktu antar baris, pilih 0.1, 0.5, atau 1.
+    Pilih SEBELUM robot bergerak.
+  - Centang "Simpan otomatis": tiap gerakan langsung disimpan ke folder
+    log di samping program, nama berkas gerak_tanggal_jam.csv.
+  - Tidak dicentang: data tidak disimpan. Kalau ternyata perlu, klik
+    "Simpan log terakhir" dan pilih tempat simpannya.
+  - Isi CSV: waktu, lalu sudut, kecepatan, torsi, arus, tegangan, suhu,
+    daya dan energi listrik (V x I), daya dan energi mekanik (torsi x
+    kecepatan sendi) J1 sampai J6, dan pose TCP. Semua angka 2 desimal.
+    Bisa dibuka di Excel, MATLAB, atau Python.
+  - Pada gerak titik, robot ditahan 5 detik di setiap titik (JEDA_TITIK)
+    supaya torsi sendi sempat terbaca beberapa kali saat diam.
+  - Ringkasan per titik (rata-rata torsi, arus, posisi TCP, energi):
+        py -3.12 analisis_log.py log/*.csv
+    Hasilnya tampil di terminal dan tersimpan di ringkasan_log.csv.
+
+Estimasi payload (kotak "Estimasi payload" di kanan bawah)
+  1. Robot diam tanpa beban, lengan agak mendatar (misalnya pose siap).
+     Klik "Simpan acuan (tanpa beban)", tunggu 6 detik.
+  2. Pasang beban tanpa menggerakkan robot (sudut harus sama).
+  3. Klik "Hitung massa", tunggu 6 detik. Muncul massa gabungan dan massa
+     menurut tiap sendi. Tetap isi payload di JAKA App untuk keselamatan.
+
+Cek galat FK (hanya membaca, robot tidak digerakkan):
+        py -3.12 arsip/cek_galat_fk.py
+  Gerakkan robot dari JAKA App ke beberapa pose, tekan Enter di tiap pose,
+  ketik q untuk selesai. Hasil tersimpan di cek_galat_fk.csv.
+
+Batas yang dipasang di program (bagian "# Configuration" di
+skenario_kontrol.py):
+  - kecepatan sendi maksimum 50 derajat per detik
+  - titik dengan Z di bawah 100 mm ditolak (sesuaikan dengan tinggi meja)
+  - orientasi ujung robot dipertahankan seperti saat Jalankan ditekan
+
+Selesai: tutup jendela program, lalu Disable dan Power Off dari JAKA App.
+
+
+F. MASALAH UMUM
+---------------
+"py" is not recognized
+    Python belum terpasang atau terminal belum dibuka ulang. Ulangi bagian B.
+
+No suitable Python runtime found
+    Python 3.12 belum ada. Ulangi bagian B nomor 2.
+
+ModuleNotFoundError: No module named 'pymodbus' (atau numpy, matplotlib)
+    Library belum terpasang di Python yang dipakai. Jalankan:
+    py -3.12 -m pip install -r requirements.txt
+    lalu jalankan program dengan py -3.12, bukan python.
+
+ModuleNotFoundError: No module named 'skenario_kontrol'
+    File dipindah. skenario_kontrol.py harus satu folder dengan ui_kontrol.py.
+
+can't open file ... No such file or directory
+    Terminal tidak berada di folder program. Lihat bagian A nomor 3.
+
+Could not open requirements file
+    Sama seperti di atas: buka terminal di folder program.
+
+Kotak "Koneksi": timed out / actively refused
+    Laptop tidak satu jaringan dengan robot, atau IP salah. Ulangi bagian D
+    nomor 3 sampai 5. Saat latihan: pastikan robot palsu sudah jalan.
+
+Kotak "Koneksi": Modbus port 6502 gagal
+    Modbus TCP belum aktif di JAKA App.
+
+robot_tiruan.py error pada saat "bind" (port sudah dipakai)
+    Ada robot palsu lain yang masih jalan, atau program lain memakai port 6502,
+    10000, atau 10001. Tutup dulu.
+
+Tombol Jalankan tidak bereaksi
+    Belum Hubungkan, daftar titik kosong, atau sedang ada gerak berjalan.
+
+"robot belum power on / enable"
+    Power On dan Enable dari JAKA App.
+
+"titik ... gagal: robot berhenti ... derajat dari target"
+    Robot berhenti sebelum sampai dan diam lebih dari 5 detik. Lihat pesan
+    error di JAKA App, dan pastikan speed override (persentase kecepatan)
+    di JAKA App tidak terlalu kecil.
+
+"titik ... di luar jangkauan" atau ditolak
+    Titik terlalu jauh, terlalu rendah, terlalu dekat sumbu base, atau
+    melanggar batas sendi. Pilih titik lain.
+
+Kalau masih bermasalah, kirim foto atau salinan tulisan error di terminal.

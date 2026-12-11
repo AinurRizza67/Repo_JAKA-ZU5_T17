@@ -1,0 +1,11 @@
+skenario,nama,algoritma,tuntas,target_tercapai,target_total,tabrakan,waktu_s,panjang_m,jarak_aman_m,lolos_buntu
+1,"Arena kosong, 3 target",apf,1,3,3,0,33.55,10.556,0.3982,0
+2,Satu silinder di tengah jalur,apf,1,1,1,0,35.2,5.484,0.1922,0
+3,Slalom silinder,apf,1,2,2,0,70.45,9.318,0.1982,0
+4,Lorong di antara dua kotak,apf,0,0,1,0,180.0,11.038,0.1982,0
+5,Hutan silinder,apf,0,0,1,0,180.0,11.199,0.2229,0
+6,Jalan buntu U di depan robot,apf,0,0,1,0,180.0,12.021,0.1938,0
+7,Jalan buntu U lalu target kedua,apf,0,0,2,0,180.0,12.204,0.2112,0
+8,Dinding panjang melintang,apf,0,0,1,0,180.0,14.379,0.1982,0
+9,Dua jalan buntu U,apf,0,0,2,0,180.0,11.548,0.1935,0
+10,Tur 3 target dengan campuran rintangan,apf,0,0,3,0,180.0,11.005,0.1982,0

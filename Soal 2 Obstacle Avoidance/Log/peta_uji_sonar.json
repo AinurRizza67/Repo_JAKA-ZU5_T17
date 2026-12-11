@@ -1,0 +1,70 @@
+[
+ {
+  "nama": "Silinder1",
+  "jenis": "lingkaran",
+  "cx": 0.75,
+  "cy": 0.35,
+  "r": 0.15
+ },
+ {
+  "nama": "Silinder2",
+  "jenis": "lingkaran",
+  "cx": -0.85,
+  "cy": 0.45,
+  "r": 0.15
+ },
+ {
+  "nama": "Kotak1",
+  "jenis": "persegi",
+  "cx": -0.2,
+  "cy": -0.95,
+  "sx": 0.6,
+  "sy": 0.6,
+  "yaw": -0.0
+ },
+ {
+  "nama": "DindingPanjang",
+  "jenis": "persegi",
+  "cx": 1.45,
+  "cy": -0.6,
+  "sx": 0.1,
+  "sy": 2.0,
+  "yaw": -0.0
+ },
+ {
+  "nama": "Dinding1",
+  "jenis": "persegi",
+  "cx": 2.55,
+  "cy": 0.0,
+  "sx": 0.1,
+  "sy": 5.2,
+  "yaw": -0.0
+ },
+ {
+  "nama": "Dinding2",
+  "jenis": "persegi",
+  "cx": -2.55,
+  "cy": 0.0,
+  "sx": 0.1,
+  "sy": 5.2,
+  "yaw": -0.0
+ },
+ {
+  "nama": "Dinding3",
+  "jenis": "persegi",
+  "cx": 0.0,
+  "cy": 2.55,
+  "sx": 5.0,
+  "sy": 0.1,
+  "yaw": -0.0
+ },
+ {
+  "nama": "Dinding4",
+  "jenis": "persegi",
+  "cx": 0.0,
+  "cy": -2.55,
+  "sx": 5.0,
+  "sy": 0.1,
+  "yaw": -0.0
+ }
+]

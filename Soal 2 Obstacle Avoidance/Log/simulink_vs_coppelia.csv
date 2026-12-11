@@ -1,0 +1,4 @@
+model,galat_rata_mm,galat_maks_mm,waktu_tempuh_s,tau_motor_s,kappa
+Simulink ideal,12.9723193188769,35.1085119558488,32.535,0.01,1
+Simulink teridentifikasi,13.0990211253601,35.0606569762322,32.7,0.0748251940084994,0.904190762322627
+CoppeliaSim,0,0,33.15,NaN,NaN
