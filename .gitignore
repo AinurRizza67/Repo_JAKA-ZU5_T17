@@ -1,10 +1,11 @@
 __pycache__/
 *.pyc
-robot_asli/log/
-robot_asli/ringkasan_log.csv
-robot_asli/cek_galat_fk.csv
+robot_program/log/
+robot_program/ringkasan_log.csv
 simulasi_coppeliasim/hasil/
 *.mp4
 *.asv
 slprj/
 *.slxc
+robot_program/home.json
+analysis/results/

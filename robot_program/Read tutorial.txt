@@ -8,11 +8,10 @@ Urutan: A. Siapkan file  B. Pasang Python dan library  C. Latihan tanpa robot
 
 ISI PAKET
 ---------
-skenario_kontrol.py              perhitungan (FK, IK, energi) dan komunikasi robot
-ui_kontrol.py                    jendela kendali, INI yang dijalankan
+robot_control.py                 perhitungan (FK, IK, energi) dan komunikasi robot
+control_ui.py                    jendela kendali, INI yang dijalankan
 requirements.txt                 daftar library Python
 Read tutorial.txt                panduan ini
-Program Kendali JAKA ZU5.pdf     penjelasan program, penurunan rumus, cara pakai bergambar
 arsip\robot_tiruan.py            robot palsu untuk latihan (opsional)
 
 
@@ -20,10 +19,10 @@ A. SIAPKAN FILE
 ---------------
 1. Klik kanan file zip, pilih "Extract All" (Ekstrak Semua).
    Jangan menjalankan program dari dalam zip.
-2. Biarkan susunan foldernya. skenario_kontrol.py dan ui_kontrol.py harus
+2. Biarkan susunan foldernya. robot_control.py dan control_ui.py harus
    satu folder, robot_tiruan.py harus tetap di dalam folder arsip.
 3. Cara membuka terminal di folder program (dipakai di langkah berikutnya):
-   buka folder yang berisi ui_kontrol.py di File Explorer, klik kolom alamat
+   buka folder yang berisi control_ui.py di File Explorer, klik kolom alamat
    di bagian atas, ketik  powershell  lalu tekan Enter.
 
 
@@ -75,7 +74,7 @@ Terminal 1 (robot palsu):
 
 Terminal 2 (program):
 
-       py -3.12 ui_kontrol.py
+       py -3.12 control_ui.py
 
 Di jendela program:
    1. Ganti isian IP menjadi  127.0.0.1
@@ -134,14 +133,14 @@ Matikan dulu robot palsu kalau masih jalan.
    Kalau hanya 6502 yang False: aktifkan Modbus TCP di JAKA App
    (APP Settings > Hardware & Communication > Modbus Setup), lalu restart
    cabinet. Kalau Port Number di sana bukan 6502, ubah PORT_MODBUS di
-   bagian "# Configuration" skenario_kontrol.py.
+   bagian "# Configuration" robot_control.py.
 
 6. Di JAKA App: Power On, lalu Enable.
    Program ini sengaja TIDAK menyalakan atau meng-enable robot.
 
 7. Jalankan program:
 
-       py -3.12 ui_kontrol.py
+       py -3.12 control_ui.py
 
    Biarkan IP 10.5.5.100 (atau isi IP robot kalau berbeda), klik Hubungkan
    cukup sekali. Kalau gagal, tutup program dan jalankan lagi.
@@ -203,9 +202,19 @@ Data log gerak (kotak "Data log gerak" di kanan)
     Bisa dibuka di Excel, MATLAB, atau Python.
   - Pada gerak titik, robot ditahan 5 detik di setiap titik (JEDA_TITIK)
     supaya torsi sendi sempat terbaca beberapa kali saat diam.
-  - Ringkasan per titik (rata-rata torsi, arus, posisi TCP, energi):
-        py -3.12 analisis_log.py log/*.csv
-    Hasilnya tampil di terminal dan tersimpan di ringkasan_log.csv.
+
+Home (kotak "Home" di kiri bawah)
+  - Home bawaan berupa KOORDINAT TCP: X -421.34, Y 246.79, Z 358.25,
+    RX -178.14, RY 0.01, RZ 46.00 (HOME_TCP di robot_control.py).
+    Saat Ke Home ditekan, program menghitung IK dari koordinat itu,
+    jadi ujung robot selalu tiba di koordinat yang sama.
+  - Ganti koordinat: ubah enam isian X..RZ lalu klik "Simpan koordinat
+    Home" (dicek IK dulu, disimpan permanen ke home.json).
+  - Jadikan pose ini Home: sudut dan TCP sekarang disimpan ke home.json.
+  - Ke Home: gerak sendi ke Home. Gerakan ini TIDAK dicatat ke log.
+  - Centang "Kembali ke Home setelah Jalankan": setiap siklus selesai,
+    program menunggu log siklus ditutup, lalu otomatis ke Home.
+  - Hapus home.json untuk kembali ke Home bawaan.
 
 Estimasi payload (kotak "Estimasi payload" di kanan bawah)
   1. Robot diam tanpa beban, lengan agak mendatar (misalnya pose siap).
@@ -214,13 +223,8 @@ Estimasi payload (kotak "Estimasi payload" di kanan bawah)
   3. Klik "Hitung massa", tunggu 6 detik. Muncul massa gabungan dan massa
      menurut tiap sendi. Tetap isi payload di JAKA App untuk keselamatan.
 
-Cek galat FK (hanya membaca, robot tidak digerakkan):
-        py -3.12 arsip/cek_galat_fk.py
-  Gerakkan robot dari JAKA App ke beberapa pose, tekan Enter di tiap pose,
-  ketik q untuk selesai. Hasil tersimpan di cek_galat_fk.csv.
-
 Batas yang dipasang di program (bagian "# Configuration" di
-skenario_kontrol.py):
+robot_control.py):
   - kecepatan sendi maksimum 50 derajat per detik
   - titik dengan Z di bawah 100 mm ditolak (sesuaikan dengan tinggi meja)
   - orientasi ujung robot dipertahankan seperti saat Jalankan ditekan
@@ -241,8 +245,8 @@ ModuleNotFoundError: No module named 'pymodbus' (atau numpy, matplotlib)
     py -3.12 -m pip install -r requirements.txt
     lalu jalankan program dengan py -3.12, bukan python.
 
-ModuleNotFoundError: No module named 'skenario_kontrol'
-    File dipindah. skenario_kontrol.py harus satu folder dengan ui_kontrol.py.
+ModuleNotFoundError: No module named 'robot_control'
+    File dipindah. robot_control.py harus satu folder dengan control_ui.py.
 
 can't open file ... No such file or directory
     Terminal tidak berada di folder program. Lihat bagian A nomor 3.

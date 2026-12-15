@@ -5,8 +5,9 @@ import math
 import struct                                             # ubah register Modbus ke Float32
 import threading                                          # baca data di latar belakang
 import csv                                                # simpan log gerak ke berkas CSV
+import os                                                 # lokasi berkas home.json di folder program
 import numpy as np                                        # matriks 4x4 dan Jacobian
-from pymodbus.client import ModbusTcpClient               # Modbus TCP 502: sudut, suhu, tegangan, arus, TCP, inpos
+from pymodbus.client import ModbusTcpClient               # Modbus TCP 6502: sudut, suhu, tegangan, arus, TCP, inpos
 
 # Configuration
 ROBOT_IP = "10.5.5.100"                                   # IP controller JAKA
@@ -17,12 +18,15 @@ PORT_MODBUS = 6502                                        # Modbus TCP, samakan 
 JOINT_LIMIT = [(-360, 360), (-85, 265), (-175, 175), (-85, 265), (-360, 360), (-360, 360)]   # batas sendi ZU5 (derajat)
 CADANGAN = 5                                              # jarak aman dari batas sendi (derajat)
 Z_MIN = 100                                               # tinggi TCP minimum (mm), sesuaikan dengan meja
-KECEPATAN_MAKS = 50                                       # kecepatan sendi maksimum (deg/s)
+KECEPATAN_MAKS = 70                                      # kecepatan sendi maksimum (deg/s)
 PERCEPATAN = 60                                           # batas percepatan untuk perencana lintasan controller (deg/s^2), bukan untuk perhitungan
 TOL_SAMPAI = 0.2                                          # robot dianggap sampai bila semua sendi dalam 0,2 derajat dari target
 BATAS_DIAM = 5                                            # gerak titik dibatalkan bila robot diam lebih dari 5 s sebelum sampai
 LOG_INTERVAL = 0.1                                        # selang baris data log (s): 0.1, 0.5, atau 1, dipilih dari UI
 JEDA_TITIK = 5                                            # robot ditahan di tiap titik (s) supaya torsi port 10000 terbaca beberapa kali
+HOME = [0.0, 90.0, -90.0, 90.0, 90.0, 0.0]                # pose Home cadangan (derajat); bila ada home.json, isinya yang dipakai
+HOME_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.json")   # Home yang disimpan tombol Jadikan pose ini Home
+HOME_TCP = [-421.34, 246.79, 358.25, -178.14, 0.01, 46.0] # Home sebagai koordinat TCP (x, y, z mm, rx, ry, rz deg); None = pakai sudut HOME
 
 DH = [(0.32016, 90.0116, 119.6495),                       # DH standar (a, alpha, d) mm dan derajat, seperti sim_total.py
       (430.5155, -0.27178, 0.0),                          # nilai cadangan, diganti get_dh_param saat terhubung
@@ -66,6 +70,13 @@ def rpy_to_matrix(x, y, z, rx, ry, rz):                   # pose JAKA (mm, deraj
     T[:3, :3] = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
     T[:3, 3] = [x, y, z]
     return T
+
+def matrix_to_rpy(T):                                     # matriks 4x4 ke pose JAKA (x, y, z, rx, ry, rz): kebalikan rpy_to_matrix
+    R = T[:3, :3]
+    ry = math.degrees(math.asin(max(-1.0, min(1.0, -R[2, 0]))))
+    rx = math.degrees(math.atan2(R[2, 1], R[2, 2]))
+    rz = math.degrees(math.atan2(R[1, 0], R[0, 0]))
+    return [float(T[0, 3]), float(T[1, 3]), float(T[2, 3]), rx, ry, rz]
 
 def fk(q):                                                # pose TCP 4x4 = flange x tool
     return frame(q)[6] @ TOOL
@@ -545,6 +556,53 @@ def run_points(daftar, kecepatan, report=print):          # gerak berurutan ke t
         return True
     finally:
         merekam = False
+
+def load_home():                                          # baca Home dari home.json bila ada (dipanggil saat berkas diimpor)
+    global HOME, HOME_TCP
+    try:
+        with open(HOME_FILE, encoding="utf-8") as f:
+            isi = json.load(f)
+        if len(isi.get("home", [])) == 6:
+            HOME = [float(v) for v in isi["home"]]
+        if isi.get("tcp") is None or len(isi["tcp"]) == 6:
+            HOME_TCP = None if isi.get("tcp") is None else [float(v) for v in isi["tcp"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+
+def save_home(q, tcp=None):                               # simpan Home (sudut dan/atau koordinat TCP) ke home.json, permanen
+    global HOME, HOME_TCP
+    HOME = [round(float(v), 2) for v in q]
+    HOME_TCP = None if tcp is None else [round(float(v), 2) for v in tcp]
+    with open(HOME_FILE, "w", encoding="utf-8") as f:
+        json.dump({"home": HOME, "tcp": HOME_TCP}, f)
+
+def home_angles():                                        # sudut tujuan Home: dari HOME_TCP lewat IK (cabang terdekat HOME), atau HOME
+    if HOME_TCP is None:
+        return list(HOME), "ok"
+    return ik(rpy_to_matrix(*HOME_TCP), HOME)
+
+load_home()
+
+def go_home(kecepatan, report=print):                    # gerak sendi absolut ke Home lalu tunggu sampai, tidak dicatat ke log
+    global stop_diminta, HOME
+    stop_diminta = False
+    q, pesan = home_angles()
+    if q is None:
+        report("Home tidak terjangkau: %s" % pesan)
+        return False
+    for nomor, (v, (lo, hi)) in enumerate(zip(q, JOINT_LIMIT), 1):
+        if not lo + CADANGAN <= v <= hi - CADANGAN:
+            report("Home ditolak: J%d = %.2f di luar batas aman" % (nomor, v))
+            return False
+    HOME = [round(v, 2) for v in q]                       # cabang IK yang dipakai jadi acuan berikutnya (konfigurasi tetap sama)
+    balasan = joint_move(q, False, kecepatan)
+    if not is_ok(balasan):
+        report("Home ditolak controller: %s" % balasan.get("errorMsg"))
+        return False
+    report("menuju Home")
+    sampai, alasan = wait_until(q)
+    report("sudah di Home" if sampai else "Home gagal: " + alasan)
+    return sampai
 
 # Quick Test (tanpa UI)
 if __name__ == "__main__":

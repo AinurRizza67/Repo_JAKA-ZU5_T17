@@ -2,13 +2,13 @@ import os
 import time
 import threading                                          # gerak titik jalan di thread terpisah agar UI tidak macet
 import queue                                              # antrean pesan dari thread gerak ke UI
-import tkinter as tk                                      # jalankan: py -3.12 ui_kontrol.py (Python 3.12)
+import tkinter as tk                                      # jalankan: py -3.12 control_ui.py (Python 3.12)
 from tkinter import ttk, messagebox, filedialog           # ttk untuk tabel dan tab, messagebox untuk dialog, filedialog untuk simpan log
 import matplotlib
 matplotlib.use("TkAgg")                                   # grafik ditampilkan di jendela tkinter
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
-import skenario_kontrol as k                              # logika robot, harus di folder yang sama
+import robot_control as k                                 # logika robot, harus di folder yang sama
 
 try:                                                      # teks tajam di layar Windows dengan skala > 100%
     import ctypes
@@ -104,6 +104,26 @@ button(baris, "Cek", lambda: check_points()).pack(side="left")                # 
 tombol_jalan = button(baris, "Jalankan", lambda: run())                       # mulai gerak titik
 tombol_jalan.pack(side="left", padx=4)
 
+kotak_home = tk.LabelFrame(kiri, text="Home", font=FONT_B, padx=6, pady=6)    # pose awal yang disepakati
+kotak_home.pack(fill="x")
+baris = tk.Frame(kotak_home)                              # baris 1: tombol Home
+baris.pack(anchor="w")
+button(baris, "Ke Home", lambda: home()).pack(side="left")                    # gerak sendi ke HOME, tidak dicatat ke log
+button(baris, "Jadikan pose ini Home", lambda: set_home()).pack(side="left", padx=4)
+baris = tk.Frame(kotak_home)                              # baris 2: koordinat TCP Home (mm, derajat)
+baris.pack(anchor="w", pady=(4, 0))
+isi_home = []                                             # enam isian X, Y, Z, RX, RY, RZ
+for nama in ("X", "Y", "Z", "RX", "RY", "RZ"):
+    tk.Label(baris, text=nama).pack(side="left")
+    e = tk.Entry(baris, width=7)
+    e.pack(side="left", padx=(1, 3))
+    isi_home.append(e)
+button(kotak_home, "Simpan koordinat Home", lambda: set_home_tcp()).pack(anchor="w", pady=(4, 0))
+pulang = tk.BooleanVar(value=False)                       # centang = otomatis ke Home setelah tiap Jalankan selesai
+tk.Checkbutton(kotak_home, text="Kembali ke Home setelah Jalankan", variable=pulang).pack(anchor="w")
+label_home = tk.Label(kotak_home, text="", font=FONT, anchor="w")             # sudut Home sekarang
+label_home.pack(fill="x")
+
 gaya = ttk.Style()                                        # gaya tabel data sendi
 gaya.theme_use("clam")
 gaya.configure("Treeview", font=FONT, rowheight=26)
@@ -158,6 +178,7 @@ def report(teks):                                         # tulis pesan, aman di
 def connect():                                            # tombol Hubungkan
     try:
         k.connect(isi_ip.get().strip())
+        home_text()                                       # koordinat Home dihitung ulang dengan DH dan tool controller
         report("terhubung, DH dari controller dimuat")
     except Exception as e:
         messagebox.showerror("Koneksi", str(e))
@@ -228,6 +249,65 @@ def run():                                                # tombol Jalankan
         try:
             if k.run_points(titik, kec, report):          # grafik hanya muncul setelah semua titik tercapai
                 pesan.put(("grafik", list(k.rekam), titik))
+                if pulang.get():                          # tunggu log siklus ditutup dulu agar gerak Home tidak ikut tercatat
+                    t0 = time.time()
+                    while k.log_aktif and time.time() - t0 < 5:
+                        time.sleep(0.1)
+                    k.go_home(kec, report)
+        except Exception as e:
+            report("galat: %s" % e)
+        sibuk = False
+    threading.Thread(target=worker, daemon=True).start()
+
+def home_text():                                          # isi kotak koordinat dan tulis sudut Home di bawah tombol
+    q, pesan = k.home_angles()                            # sudut dari IK koordinat Home (atau sudut HOME)
+    pose = k.HOME_TCP or k.matrix_to_rpy(k.fk(k.HOME))
+    for e, v in zip(isi_home, pose):
+        e.delete(0, "end")
+        e.insert(0, "%.2f" % v)
+    sudut = "tidak terjangkau (%s)" % pesan if q is None else "(" + ", ".join("%.2f" % v for v in q) + ")°"
+    label_home.config(text="Home: " + ("koordinat TCP" if k.HOME_TCP else "sudut sendi") + ", sudut " + sudut)
+
+def set_home():                                           # tombol Jadikan pose ini Home: sudut + TCP sekarang ke home.json (permanen)
+    if not k.terhubung:
+        return report("belum terhubung")
+    if not messagebox.askyesno("Home", "Jadikan pose sekarang sebagai Home (disimpan permanen)?\n(" + ", ".join("%.2f" % v for v in k.data["sudut"]) + ")°"):
+        return
+    k.save_home(k.data["sudut"], k.data["tcp"])
+    home_text()
+    report("Home disimpan ke home.json, dipakai juga saat program dibuka lagi")
+
+def set_home_tcp():                                       # tombol Simpan koordinat Home: dari enam isian, dicek IK dulu
+    try:
+        pose = [to_number(e, n) for e, n in zip(isi_home, ("X", "Y", "Z", "RX", "RY", "RZ"))]
+    except ValueError as e:
+        return report(str(e))
+    q, pesan = k.ik(k.rpy_to_matrix(*pose), k.HOME)
+    if q is None:
+        return report("koordinat Home ditolak: %s" % pesan)
+    k.save_home(q, pose)
+    home_text()
+    report("koordinat Home disimpan ke home.json")
+
+def home():                                               # tombol Ke Home: gerak sendi ke HOME di thread
+    global sibuk
+    if not k.terhubung or sibuk:
+        return
+    if not (k.data["power"] and k.data["enable"]):
+        return report("robot belum power on / enable (nyalakan dari JAKA App)")
+    try:
+        kec = to_number(isi_kec_titik, "Kecepatan")
+    except ValueError as e:
+        return report(str(e))
+    if not messagebox.askyesno("Ke Home", "Robot bergerak ke Home lewat gerak sendi. Jalur aman dan tombol e-stop dalam jangkauan?"):
+        return
+    sibuk = True
+    tombol_jalan.config(state="disabled")
+
+    def worker():
+        global sibuk
+        try:
+            k.go_home(kec, report)
         except Exception as e:
             report("galat: %s" % e)
         sibuk = False
@@ -365,6 +445,7 @@ def refresh():                                            # perbarui pesan, tabe
         label_log.config(text="merekam gerakan: %d baris" % len(k.log))
     root.after(200, refresh)                              # panggil lagi 200 ms kemudian
 
+home_text()
 refresh()
 root.protocol("WM_DELETE_WINDOW", lambda: (k.disconnect(), root.destroy()))   # tutup koneksi saat jendela ditutup
 root.mainloop()

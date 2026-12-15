@@ -1,7 +1,7 @@
 # Robot tiruan untuk latihan tanpa robot asli: JSON 10000/10001 + Modbus TCP FC04 di 127.0.0.1 (port PORT_MODBUS). Jalankan: py -3.12 robot_tiruan.py, lalu di UI isi IP 127.0.0.1
 import socket, threading, json, time, struct, math, sys
 sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), ".."))
-import skenario_kontrol as k
+import robot_control as k
 
 q = [0.0, 90.0, -90.0, 90.0, 90.0, 0.0]
 target = list(q); speed = 10.0; lock = threading.Lock()

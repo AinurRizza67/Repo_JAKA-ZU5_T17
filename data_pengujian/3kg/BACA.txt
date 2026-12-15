@@ -1,0 +1,2 @@
+Taruh log CSV uji payload 3kg di folder ini (satu CSV = satu siklus), grafik di subfolder grafik/.
+Lalu jalankan dari folder repo: py -3.12 analisis/olah_data.py

@@ -4,13 +4,11 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 KERJA = os.path.dirname(REPO)                             # folder "Robot Arm Semester 5"
 
 PETA = [                                                  # (asal di folder kerja, tujuan di repo)
-    ("Program/JAKA_Asli/skenario_kontrol.py", "robot_asli/skenario_kontrol.py"),
-    ("Program/JAKA_Asli/ui_kontrol.py", "robot_asli/ui_kontrol.py"),
-    ("Program/JAKA_Asli/analisis_log.py", "robot_asli/analisis_log.py"),
-    ("Program/JAKA_Asli/requirements.txt", "robot_asli/requirements.txt"),
-    ("Program/JAKA_Asli/Read tutorial.txt", "robot_asli/Read tutorial.txt"),
-    ("Program/JAKA_Asli/arsip/robot_tiruan.py", "robot_asli/arsip/robot_tiruan.py"),
-    ("Program/JAKA_Asli/arsip/cek_galat_fk.py", "robot_asli/arsip/cek_galat_fk.py"),
+    ("Program/JAKA_Asli/robot_control.py", "robot_program/robot_control.py"),
+    ("Program/JAKA_Asli/control_ui.py", "robot_program/control_ui.py"),
+    ("Program/JAKA_Asli/requirements.txt", "robot_program/requirements.txt"),
+    ("Program/JAKA_Asli/Read tutorial.txt", "robot_program/Read tutorial.txt"),
+    ("Program/JAKA_Asli/arsip/robot_tiruan.py", "robot_program/arsip/robot_tiruan.py"),
     ("Program/CoppeliaSim/Inverse_Kinematics_ver1.py", "simulasi_coppeliasim/Inverse_Kinematics_ver1.py"),
     ("Program/CoppeliaSim/Inverse_Kinematics_ver2.py", "simulasi_coppeliasim/Inverse_Kinematics_ver2.py"),
     ("Program/CoppeliaSim/sim_total.py", "simulasi_coppeliasim/sim_total.py"),
@@ -30,7 +28,18 @@ PETA = [                                                  # (asal di folder kerj
     ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Panduan Simulasi Soal 2.pdf", "Soal 2 Obstacle Avoidance/Panduan Simulasi Soal 2.pdf"),
     ("Tugas Butir PJBL/Alat Rekap Log/buat_rekap_log.py", "Alat Rekap Log/buat_rekap_log.py"),
     ("Dokumen_Tim/Kontrol_JAKA_Asli/Program Kendali JAKA ZU5.pdf", "dokumen/Program Kendali JAKA ZU5.pdf"),
-]
+    ("Dokumen_Tim/Manual_Book/Manual Book Pengoperasian JAKA ZU5 PjBL T17.pdf", "dokumen/Manual Book Pengoperasian JAKA ZU5 PjBL T17.pdf"),
+    ("Dokumen_Tim/Manual_Book/Manual Book Pengoperasian JAKA ZU5 PjBL T17.docx", "dokumen/Manual Book Pengoperasian JAKA ZU5 PjBL T17.docx"),
+    ("Dokumen_Tim/Usulan Kriteria Keberhasilan PjBL T17.pdf", "dokumen/Usulan Kriteria Keberhasilan PjBL T17.pdf"),
+    ("Dokumen_Tim/Skenario_Pengujian_PjBL_T17_JAKA_ZU5.docx", "dokumen/Skenario Pengujian PjBL T17 JAKA ZU5.docx"),
+    ("Dokumen_Tim/Daftar_Periksa_Demo/Daftar Periksa Pengujian dan Demo Akhir PjBL T17.pdf", "dokumen/Daftar Periksa Pengujian dan Demo Akhir PjBL T17.pdf"),
+    ("Dokumen_Tim/Daftar_Periksa_Demo/Daftar Periksa Pengujian dan Demo Akhir PjBL T17.docx", "dokumen/Daftar Periksa Pengujian dan Demo Akhir PjBL T17.docx"),
+    ("Dokumen_Tim/Laporan_PjBL/Laporan PjBL T17 AI.pdf", "laporan/Laporan Akhir PjBL T17 (V1 Perhitungan di Bab 3).pdf"),
+    ("Dokumen_Tim/Laporan_PjBL/Laporan PjBL T17 (V1 Perhitungan di Bab 3).docx", "laporan/Laporan Akhir PjBL T17 (V1 Perhitungan di Bab 3).docx"),
+    ("Dokumen_Tim/Laporan_PjBL/Laporan PjBL T17 ori.pdf", "laporan/Laporan Akhir PjBL T17 (V2 Bab 2 Tetap).pdf"),
+    ("Dokumen_Tim/Laporan_PjBL/Laporan PjBL T17 (V2 Bab 2 Tetap).docx", "laporan/Laporan Akhir PjBL T17 (V2 Bab 2 Tetap).docx"),
+    ("Dokumen_Tim/Manual_Book/gambar_readme", "gambar"),  # tangkapan layar antarmuka (robot tiruan) dan foto robot untuk README
+]                                                         # data_pengujian/ dan analysis/ ditulis langsung di repo ini (bukan salinan)
 
 def copy_one(asal, tujuan):                               # salin satu berkas bila baru atau berubah, kembalikan True bila disalin
     if os.path.exists(tujuan) and filecmp.cmp(asal, tujuan, shallow=False):
