@@ -1,0 +1,48 @@
+batch,run,skenario,keterangan,scene,algoritma,target,status,waktu_s,panjang_m,sisa_m,jarak_min_m,k_rep,d0
+20261213-211108,20261213-211108-s01-apf,1,tata letak soal,arena_soal2,apf,Target1,berhasil,15.40,3.674,0.0792,0.2277,0.02,0.5
+20261213-211108,20261213-211108-s01-apf,1,tata letak soal,arena_soal2,apf,Target2,berhasil,12.60,2.839,0.0787,0.1900,0.02,0.5
+20261213-211108,20261213-211108-s01-apf,1,tata letak soal,arena_soal2,apf,Target3,berhasil,9.70,2.200,0.0774,0.3303,0.02,0.5
+20261213-211145,20261213-211145-s01-apf,1,tata letak soal,arena_soal2,apf,Target1,berhasil,15.40,3.672,0.0783,0.2218,0.02,0.5
+20261213-211145,20261213-211145-s01-apf,1,tata letak soal,arena_soal2,apf,Target2,berhasil,12.65,2.839,0.0769,0.1894,0.02,0.5
+20261213-211145,20261213-211145-s01-apf,1,tata letak soal,arena_soal2,apf,Target3,berhasil,9.70,2.199,0.0776,0.3297,0.02,0.5
+20261213-211145,20261213-211145-s01-apf_bug2,1,tata letak soal,arena_soal2,apf_bug2,Target1,berhasil,15.40,3.674,0.0792,0.2277,0.02,0.5
+20261213-211145,20261213-211145-s01-apf_bug2,1,tata letak soal,arena_soal2,apf_bug2,Target2,berhasil,12.60,2.839,0.0787,0.1900,0.02,0.5
+20261213-211145,20261213-211145-s01-apf_bug2,1,tata letak soal,arena_soal2,apf_bug2,Target3,berhasil,9.70,2.200,0.0774,0.3303,0.02,0.5
+20261213-211145,20261213-211145-s02-apf,2,urutan target dibalik,arena_soal2,apf,Target1,berhasil,5.30,1.164,0.0794,0.4948,0.02,0.5
+20261213-211145,20261213-211145-s02-apf,2,urutan target dibalik,arena_soal2,apf,Target2,berhasil,9.85,2.234,0.0790,0.2733,0.02,0.5
+20261213-211145,20261213-211145-s02-apf,2,urutan target dibalik,arena_soal2,apf,Target3,berhasil,11.70,2.854,0.0781,0.2453,0.02,0.5
+20261213-211145,20261213-211145-s02-apf_bug2,2,urutan target dibalik,arena_soal2,apf_bug2,Target1,berhasil,5.30,1.164,0.0794,0.4948,0.02,0.5
+20261213-211145,20261213-211145-s02-apf_bug2,2,urutan target dibalik,arena_soal2,apf_bug2,Target2,berhasil,9.85,2.234,0.0790,0.2733,0.02,0.5
+20261213-211145,20261213-211145-s02-apf_bug2,2,urutan target dibalik,arena_soal2,apf_bug2,Target3,berhasil,11.70,2.854,0.0781,0.2453,0.02,0.5
+20261213-211145,20261213-211145-s03-apf,3,pot dipindah,arena_soal2,apf,Target1,berhasil,13.95,3.572,0.0792,0.2309,0.02,0.5
+20261213-211145,20261213-211145-s03-apf,3,pot dipindah,arena_soal2,apf,Target2,berhasil,12.90,2.909,0.0771,0.2364,0.02,0.5
+20261213-211145,20261213-211145-s03-apf,3,pot dipindah,arena_soal2,apf,Target3,berhasil,11.95,2.722,0.0773,0.2203,0.02,0.5
+20261213-211145,20261213-211145-s03-apf_bug2,3,pot dipindah,arena_soal2,apf_bug2,Target1,berhasil,13.95,3.572,0.0792,0.2309,0.02,0.5
+20261213-211145,20261213-211145-s03-apf_bug2,3,pot dipindah,arena_soal2,apf_bug2,Target2,berhasil,12.90,2.909,0.0771,0.2364,0.02,0.5
+20261213-211145,20261213-211145-s03-apf_bug2,3,pot dipindah,arena_soal2,apf_bug2,Target3,berhasil,11.95,2.722,0.0773,0.2203,0.02,0.5
+20261213-211145,20261213-211145-s04-apf,4,start dan target di sudut,arena_soal2,apf,Target1,berhasil,20.10,5.166,0.0787,0.2086,0.02,0.5
+20261213-211145,20261213-211145-s04-apf,4,start dan target di sudut,arena_soal2,apf,Target2,berhasil,14.25,3.297,0.0799,0.2373,0.02,0.5
+20261213-211145,20261213-211145-s04-apf,4,start dan target di sudut,arena_soal2,apf,Target3,berhasil,19.45,4.829,0.0772,0.2324,0.02,0.5
+20261213-211145,20261213-211145-s04-apf_bug2,4,start dan target di sudut,arena_soal2,apf_bug2,Target1,berhasil,20.10,5.166,0.0787,0.2086,0.02,0.5
+20261213-211145,20261213-211145-s04-apf_bug2,4,start dan target di sudut,arena_soal2,apf_bug2,Target2,berhasil,14.25,3.297,0.0799,0.2373,0.02,0.5
+20261213-211145,20261213-211145-s04-apf_bug2,4,start dan target di sudut,arena_soal2,apf_bug2,Target3,berhasil,19.45,4.829,0.0772,0.2324,0.02,0.5
+20261213-211145,20261213-211145-s05-apf,5,pot tepat di garis ke target,arena_soal2,apf,Target1,gagal_timeout,120.05,8.521,1.9105,0.0924,0.02,0.5
+20261213-211145,20261213-211145-s05-apf_bug2,5,pot tepat di garis ke target,arena_soal2,apf_bug2,Target1,berhasil,42.55,6.858,0.0790,0.1073,0.02,0.5
+20261213-211145,20261213-211145-s05-apf_bug2,5,pot tepat di garis ke target,arena_soal2,apf_bug2,Target2,berhasil,17.75,3.794,0.0791,0.2049,0.02,0.5
+20261213-211145,20261213-211145-s06-apf,6,celah antara dua pot,arena_soal2,apf,Target1,gagal_timeout,120.05,7.423,2.0853,0.0703,0.02,0.5
+20261213-211145,20261213-211145-s06-apf_bug2,6,celah antara dua pot,arena_soal2,apf_bug2,Target1,berhasil,41.85,6.597,0.0778,0.0868,0.02,0.5
+20261213-211145,20261213-211145-s06-apf_bug2,6,celah antara dua pot,arena_soal2,apf_bug2,Target2,berhasil,40.65,6.356,0.0781,0.1189,0.02,0.5
+20261213-211145,20261213-211145-s07-apf,7,target dekat pot dan dekat sudut,arena_soal2,apf,Target1,berhasil,15.25,2.850,0.0778,0.1905,0.02,0.5
+20261213-211145,20261213-211145-s07-apf,7,target dekat pot dan dekat sudut,arena_soal2,apf,Target2,berhasil,10.85,2.579,0.0779,0.1678,0.02,0.5
+20261213-211145,20261213-211145-s07-apf_bug2,7,target dekat pot dan dekat sudut,arena_soal2,apf_bug2,Target1,berhasil,15.30,2.862,0.0794,0.1906,0.02,0.5
+20261213-211145,20261213-211145-s07-apf_bug2,7,target dekat pot dan dekat sudut,arena_soal2,apf_bug2,Target2,berhasil,10.75,2.577,0.0797,0.1717,0.02,0.5
+20261213-211145,20261213-211145-s08-apf,8,jalan buntu U,arena_u,apf,Target1,gagal_timeout,120.05,6.681,1.9035,0.2247,0.02,0.5
+20261213-211145,20261213-211145-s08-apf_bug2,8,jalan buntu U,arena_u,apf_bug2,Target1,berhasil,52.30,7.864,0.0796,0.1662,0.02,0.5
+20261213-211145,20261213-211145-s08-apf_bug2,8,jalan buntu U,arena_u,apf_bug2,Target2,berhasil,14.15,3.186,0.0788,0.2827,0.02,0.5
+20261213-211145,20261213-211145-s08-apf_bug2,8,jalan buntu U,arena_u,apf_bug2,Target3,berhasil,10.00,2.437,0.0799,0.2445,0.02,0.5
+20261213-211145,20261213-211145-s09-apf,9,"jalan buntu U, start digeser",arena_u,apf,Target1,gagal_timeout,120.05,6.918,1.9509,0.2261,0.02,0.5
+20261213-211145,20261213-211145-s09-apf_bug2,9,"jalan buntu U, start digeser",arena_u,apf_bug2,Target1,berhasil,48.90,7.921,0.0768,0.1783,0.02,0.5
+20261213-211145,20261213-211145-s09-apf_bug2,9,"jalan buntu U, start digeser",arena_u,apf_bug2,Target2,berhasil,11.55,2.534,0.0787,0.2363,0.02,0.5
+20261213-211145,20261213-211145-s10-apf,10,"jalan buntu U, pergi dan pulang",arena_u,apf,Target1,gagal_timeout,120.05,6.813,1.8731,0.2256,0.02,0.5
+20261213-211145,20261213-211145-s10-apf_bug2,10,"jalan buntu U, pergi dan pulang",arena_u,apf_bug2,Target1,berhasil,53.40,7.988,0.0774,0.1679,0.02,0.5
+20261213-211145,20261213-211145-s10-apf_bug2,10,"jalan buntu U, pergi dan pulang",arena_u,apf_bug2,Target2,berhasil,43.05,7.034,0.0771,0.1370,0.02,0.5

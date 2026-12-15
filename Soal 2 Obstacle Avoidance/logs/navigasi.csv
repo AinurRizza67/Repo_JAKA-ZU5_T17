@@ -1,0 +1,14 @@
+run,scene,algoritma,target,status,waktu_s,panjang_m,sisa_m,jarak_min_m,k_rep,d0
+20261213-190444,arena_u,apf,Target1,gagal_timeout,120.05,6.644,1.9068,0.2283,0.02,0.5
+20261213-190808,arena_u,apf_bug2,Target1,berhasil,52.10,7.777,0.0795,0.1679,0.02,0.5
+20261213-190808,arena_u,apf_bug2,Target2,berhasil,13.75,3.069,0.0798,0.2861,0.02,0.5
+20261213-190808,arena_u,apf_bug2,Target3,berhasil,10.00,2.442,0.0782,0.2468,0.02,0.5
+20261213-191018,arena_soal2,apf_bug2,Target1,berhasil,15.20,3.629,0.0788,0.2279,0.02,0.5
+20261213-191018,arena_soal2,apf_bug2,Target2,berhasil,12.65,2.839,0.0780,0.1875,0.02,0.5
+20261213-191018,arena_soal2,apf_bug2,Target3,berhasil,9.70,2.203,0.0771,0.3314,0.02,0.5
+20261213-203952,arena_soal2,apf,Target1,berhasil,15.20,3.629,0.0788,0.2279,0.02,0.5
+20261213-203952,arena_soal2,apf,Target2,berhasil,12.65,2.839,0.0780,0.1875,0.02,0.5
+20261213-203952,arena_soal2,apf,Target3,berhasil,9.70,2.203,0.0771,0.3314,0.02,0.5
+20261213-212732,arena_u,apf_bug2,Target1,berhasil,52.10,7.777,0.0795,0.1679,0.02,0.5
+20261213-212732,arena_u,apf_bug2,Target2,berhasil,13.75,3.069,0.0798,0.2861,0.02,0.5
+20261213-212732,arena_u,apf_bug2,Target3,berhasil,10.00,2.442,0.0782,0.2468,0.02,0.5

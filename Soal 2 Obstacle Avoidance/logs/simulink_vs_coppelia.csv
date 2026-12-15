@@ -1,0 +1,2 @@
+log_coppelia,waktu_simulink_s,waktu_coppelia_s,panjang_simulink_m,panjang_coppelia_m,galat_rms_mm,galat_maks_mm,bentuk_rms_mm,bentuk_maks_mm
+lintasan_20261213-184104.csv,27.35,28.2,8.15774055213324,8.1902005187793,168.621623020696,330.089335209852,8.28499515588212,12.9295453620913

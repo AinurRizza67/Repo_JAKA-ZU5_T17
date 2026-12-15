@@ -17,16 +17,6 @@ PETA = [                                                  # (asal di folder kerj
     ("MATLAB/build_jaka_simscape.m", "matlab_simscape/build_jaka_simscape.m"),
     ("MATLAB/robotJAKA_sim.slx", "matlab_simscape/robotJAKA_sim.slx"),
     ("STL Links", "STL Links"),                           # mesh tiap link, dipanggil build_jaka_simscape.m lewat ../STL Links
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Program/soal2_obstacle_avoidance.py", "Soal 2 Obstacle Avoidance/Program/soal2_obstacle_avoidance.py"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Program/analisis_soal2.py", "Soal 2 Obstacle Avoidance/Program/analisis_soal2.py"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Program/bangun_scene.py", "Soal 2 Obstacle Avoidance/Program/bangun_scene.py"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Program/scene_soal2.ttt", "Soal 2 Obstacle Avoidance/Program/scene_soal2.ttt"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Program/jalankan_semua.ps1", "Soal 2 Obstacle Avoidance/Program/jalankan_semua.ps1"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Simulink", "Soal 2 Obstacle Avoidance/Simulink"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Log", "Soal 2 Obstacle Avoidance/Log"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Laporan/Laporan Soal 2 Obstacle Avoidance.pdf", "Soal 2 Obstacle Avoidance/Laporan/Laporan Soal 2 Obstacle Avoidance.pdf"),
-    ("Tugas Butir PJBL/Soal 2 Obstacle Avoidance/Panduan Simulasi Soal 2.pdf", "Soal 2 Obstacle Avoidance/Panduan Simulasi Soal 2.pdf"),
-    ("Tugas Butir PJBL/Alat Rekap Log/buat_rekap_log.py", "Alat Rekap Log/buat_rekap_log.py"),
     ("Dokumen_Tim/Kontrol_JAKA_Asli/Program Kendali JAKA ZU5.pdf", "dokumen/Program Kendali JAKA ZU5.pdf"),
     ("Dokumen_Tim/Manual_Book/Manual Book Pengoperasian JAKA ZU5 PjBL T17.pdf", "dokumen/Manual Book Pengoperasian JAKA ZU5 PjBL T17.pdf"),
     ("Dokumen_Tim/Manual_Book/Manual Book Pengoperasian JAKA ZU5 PjBL T17.docx", "dokumen/Manual Book Pengoperasian JAKA ZU5 PjBL T17.docx"),
@@ -39,7 +29,7 @@ PETA = [                                                  # (asal di folder kerj
     ("Dokumen_Tim/Laporan_PjBL/Laporan PjBL T17 ori.pdf", "laporan/Laporan Akhir PjBL T17 (V2 Bab 2 Tetap).pdf"),
     ("Dokumen_Tim/Laporan_PjBL/Laporan PjBL T17 (V2 Bab 2 Tetap).docx", "laporan/Laporan Akhir PjBL T17 (V2 Bab 2 Tetap).docx"),
     ("Dokumen_Tim/Manual_Book/gambar_readme", "gambar"),  # tangkapan layar antarmuka (robot tiruan) dan foto robot untuk README
-]                                                         # data_pengujian/ dan analysis/ ditulis langsung di repo ini (bukan salinan)
+]                                                         # data_pengujian/, analysis/, dan Soal 2 Obstacle Avoidance/ ditulis langsung di repo ini (bukan salinan)
 
 def copy_one(asal, tujuan):                               # salin satu berkas bila baru atau berubah, kembalikan True bila disalin
     if os.path.exists(tujuan) and filecmp.cmp(asal, tujuan, shallow=False):

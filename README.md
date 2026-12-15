@@ -59,8 +59,8 @@ Repo_JAKA-ZU5_T17/
 ├── gambar/                       foto robot dan tangkapan layar antarmuka untuk README
 ├── simulasi_coppeliasim/         scene JAKA ZU5 dan program simulasi IK/blok diagram (CoppeliaSim 4.10)
 ├── matlab_simscape/ + STL Links/ model Simscape Multibody dari mesh STL tiap link
-├── Soal 2 Obstacle Avoidance/    tugas tambahan PjBL Proyek 3 (P3DX), program, Simulink, log, laporan
-├── Alat Rekap Log/               rekap log Soal 2 ke Excel
+├── Soal 2 Obstacle Avoidance/    tugas tambahan PjBL Proyek 3: robot P3DX menghindari rintangan (APF + Bug2),
+│                                 program, scene, Simulink, log, laporan; lihat README di dalamnya
 └── sinkron.py                    menyalin versi terbaru dari folder kerja tim ke repo ini
 ```
 
