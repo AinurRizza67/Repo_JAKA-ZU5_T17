@@ -1,8 +1,5 @@
 __pycache__/
 *.pyc
-robot_program/log/
-robot_program/ringkasan_log.csv
-simulasi_coppeliasim/hasil/
 *.mp4
 *.asv
 slprj/

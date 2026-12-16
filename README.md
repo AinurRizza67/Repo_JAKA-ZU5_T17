@@ -27,7 +27,7 @@ Proyek ini memakai robot kolaboratif **JAKA ZU5** (6 sendi, payload maksimum 5 k
 
 1. Menggerakkan robot JAKA ZU5 asli dari program sendiri berbasis forward dan inverse kinematics.
 2. Mengukur torsi motor, arus, tegangan, daya, dan energi setiap sendi pada variasi payload.
-3. Menilai kinerja dengan lima kriteria keberhasilan:
+3. Menilai kinerja dengan empat kriteria keberhasilan:
 
 | Kode | Kriteria | Target |
 |---|---|---|
@@ -35,7 +35,6 @@ Proyek ini memakai robot kolaboratif **JAKA ZU5** (6 sendi, payload maksimum 5 k
 | K2 | Repeatabilitas posisi (ISO 9283, 10 siklus) | ≤ 0,10 mm |
 | K3 | Galat sudut sendi terhadap hasil IK | rata-rata ≤ 0,05°, maksimum ≤ 0,10° |
 | K5 | Daya listrik rata-rata satu siklus pada payload 5 kg | ≤ 400 W |
-| K8 | Ketepatan estimasi massa payload dari torsi sendi | ≤ 0,3 kg |
 
 ## 3. Isi Folder Repositori
 
@@ -53,7 +52,7 @@ Repo_JAKA-ZU5_T17/
 │   ├── 1kg/                      payload 1 kg, 10 siklus + grafik/
 │   ├── 3kg/                      payload 3 kg (diisi setelah pengujian)
 │   └── 5kg/                      payload 5 kg (diisi setelah pengujian)
-├── analysis/process_data.py      menghitung K1, K2, K3, K5, K8 dari data_pengujian (angka resmi laporan)
+├── analysis/process_data.py      menghitung K1, K2, K3, K5 dari data_pengujian (angka resmi laporan)
 ├── laporan/                      Laporan Akhir PjBL (docx dan pdf)
 ├── dokumen/                      Manual Book, penjelasan program, kriteria, skenario, daftar periksa demo
 ├── gambar/                       foto robot dan tangkapan layar antarmuka untuk README
@@ -145,9 +144,9 @@ py -3.12 analysis/process_data.py
 Keluaran yang diharapkan dengan data saat ini (0 kg dan 1 kg):
 
 ```
-Beban  Siklus  Durasi(s)   K1 RMSE        K2 RP     K3 rata   K3 maks   K5 P (W)      K8 m rata      K8 galat
-0kg         1      21.49   2.36 mm         - mm    0.0031°    0.005°      174.9           - kg          - kg
-1kg        10      21.49   2.36 mm     0.000 mm    0.0036°    0.018°      207.5        0.93 kg       0.15 kg
+Beban  Siklus  Durasi(s)   K1 RMSE        K2 RP     K3 rata   K3 maks   K5 P (W)   K5 E (J)
+0kg         1      21.49   2.36 mm         - mm    0.0031°    0.005°      174.9       3758
+1kg        10      21.49   2.36 mm     0.000 mm    0.0036°    0.018°      207.5       4460
 ```
 
 Hasil juga disimpan di `analysis/results/ringkasan_kriteria.csv` dan `detail_per_siklus.json`. Setelah CSV 3 kg dan 5 kg dimasukkan ke foldernya, jalankan ulang perintah yang sama. Massa hasil timbangan dapat diubah di bagian `PAYLOAD` pada awal `process_data.py`.
@@ -159,7 +158,7 @@ Hasil juga disimpan di `analysis/results/ringkasan_kriteria.csv` dan `detail_per
 | `robot_program/control_ui.py` | Jendela kendali Tkinter: koneksi dan status, gerak per sendi, gerak ke titik XYZ (dicek IK dan batas sendi dulu), Home, tabel data enam sendi, log CSV, estimasi payload, jendela grafik |
 | `robot_program/robot_control.py` | Inti perhitungan dan komunikasi: membaca tabel DH dari controller, forward kinematics, inverse kinematics analitik (CGA) dengan koreksi, Jacobian, membaca Modbus 10 kali per detik, menghitung daya V·I dan energi, mencatat log, estimasi massa payload dari selisih torsi |
 | `robot_program/arsip/robot_tiruan.py` | Robot palsu yang meniru port controller, untuk latihan dan pengujian program tanpa robot |
-| `analysis/process_data.py` | Menghitung K1 (RMSE), K2 (RP ISO 9283), K3 (galat sudut), K5 (energi dan daya per siklus), K8 (estimasi massa) dari `data_pengujian/` |
+| `analysis/process_data.py` | Menghitung K1 (RMSE), K2 (RP ISO 9283), K3 (galat sudut), K5 (energi dan daya per siklus) dari `data_pengujian/` |
 | `simulasi_coppeliasim/sim_total.py` | Simulasi blok diagram penuh di CoppeliaSim (buka `JAKA_ZU5.ttt` lebih dulu) |
 | `simulasi_coppeliasim/Inverse_Kinematics_ver1.py`, `ver2.py` | Pengujian IK di CoppeliaSim: versi jurnal Wang dkk. dan versi penurunan kelompok |
 | `matlab_simscape/build_jaka_simscape.m` | Membangun model Simscape Multibody JAKA ZU5 dari mesh di `STL Links/` |
